@@ -54,6 +54,8 @@ const UI_NOTIFICATION_CLASS = "pdfSidebarNotification";
  *   the attachments view.
  * @property {HTMLButtonElement} layersButton - The button used to show
  *   the layers view.
+ * @property {HTMLButtonElement} flashcardsButton - The button used to show
+ *   the flashcards view.
  * @property {HTMLDivElement} thumbnailView - The container in which
  *   the thumbnails are placed.
  * @property {HTMLDivElement} outlineView - The container in which
@@ -62,6 +64,8 @@ const UI_NOTIFICATION_CLASS = "pdfSidebarNotification";
  *   the attachments are placed.
  * @property {HTMLDivElement} layersView - The container in which
  *   the layers are placed.
+ * @property {HTMLDivElement} flashcardsView - The container in which
+ *   the flashcards are placed.
  * @property {HTMLButtonElement} currentOutlineItemButton - The button used to
  *   find the current outline item.
  */
@@ -100,11 +104,13 @@ class PDFSidebar {
     this.outlineButton = elements.outlineButton;
     this.attachmentsButton = elements.attachmentsButton;
     this.layersButton = elements.layersButton;
+    this.flashcardsButton = elements.flashcardsButton;
 
     this.thumbnailView = elements.thumbnailView;
     this.outlineView = elements.outlineView;
     this.attachmentsView = elements.attachmentsView;
     this.layersView = elements.layersView;
+    this.flashcardsView = elements.flashcardsView;
 
     this._currentOutlineItemButton = elements.currentOutlineItemButton;
 
@@ -195,6 +201,8 @@ class PDFSidebar {
           return;
         }
         break;
+      case SidebarView.FLASHCARDS:
+        break;
       default:
         console.error(`PDFSidebar.switchView: "${view}" is not a valid view.`);
         return;
@@ -223,6 +231,11 @@ class PDFSidebar {
       this.layersButton,
       view === SidebarView.LAYERS,
       this.layersView
+    );
+    toggleCheckedBtn(
+      this.flashcardsButton,
+      view === SidebarView.FLASHCARDS,
+      this.flashcardsView
     );
 
     if (forceOpen && !this.isOpen) {
@@ -358,6 +371,10 @@ class PDFSidebar {
     });
     this.layersButton.addEventListener("dblclick", () => {
       eventBus.dispatch("resetlayers", { source: this });
+    });
+
+    this.flashcardsButton.addEventListener("click", () => {
+      this.switchView(SidebarView.FLASHCARDS);
     });
 
     // Buttons for view-specific options.

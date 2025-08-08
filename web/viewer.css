@@ -1679,3 +1679,27 @@ dialog :link {
     display: none;
   }
 }
+
+#flashcardsView {
+  padding: 10px;
+}
+
+.flashcard-creator {
+  display: flex;
+  flex-direction: column;
+}
+
+.flashcard-creator textarea {
+  margin-bottom: 10px;
+  height: 100px;
+}
+
+.flashcard-actions {
+  margin-top: 10px;
+}
+
+#flashcard-list .flashcard {
+  border: 1px solid #ccc;
+  padding: 5px;
+  margin-bottom: 5px;
+}

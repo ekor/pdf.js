@@ -111,11 +111,13 @@ function getViewerConfiguration() {
       outlineButton: document.getElementById("viewOutline"),
       attachmentsButton: document.getElementById("viewAttachments"),
       layersButton: document.getElementById("viewLayers"),
+      flashcardsButton: document.getElementById("viewFlashcards"),
       // Views
       thumbnailView: document.getElementById("thumbnailView"),
       outlineView: document.getElementById("outlineView"),
       attachmentsView: document.getElementById("attachmentsView"),
       layersView: document.getElementById("layersView"),
+      flashcardsView: document.getElementById("flashcardsView"),
       // View-specific options
       currentOutlineItemButton: document.getElementById("currentOutlineItem"),
     },

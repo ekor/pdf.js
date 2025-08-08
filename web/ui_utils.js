@@ -46,6 +46,7 @@ const SidebarView = {
   OUTLINE: 2,
   ATTACHMENTS: 3,
   LAYERS: 4,
+  FLASHCARDS: 5,
 };
 
 const TextLayerMode = {

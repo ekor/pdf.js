@@ -117,6 +117,9 @@ See https://github.com/adobe-type-tools/cmap-resources
               <button id="viewLayers" class="toolbarButton" type="button" tabindex="0" data-l10n-id="pdfjs-layers-button" role="radio" aria-checked="false" aria-controls="layersView">
                  <span data-l10n-id="pdfjs-layers-button-label"></span>
               </button>
+              <button id="viewFlashcards" class="toolbarButton" type="button" tabindex="0" data-l10n-id="pdfjs-flashcards-button" role="radio" aria-checked="false" aria-controls="flashcardsView">
+                 <span data-l10n-id="pdfjs-flashcards-button-label">Flashcards</span>
+              </button>
             </div>
           </div>
 
@@ -138,6 +141,18 @@ See https://github.com/adobe-type-tools/cmap-resources
           <div id="attachmentsView" class="hidden">
           </div>
           <div id="layersView" class="hidden">
+          </div>
+          <div id="flashcardsView" class="hidden">
+            <div class="flashcard-creator">
+              <textarea id="flashcardFront" placeholder="Front of the card"></textarea>
+              <textarea id="flashcardBack" placeholder="Back of the card"></textarea>
+              <button id="addFlashcardButton">Add Flashcard</button>
+            </div>
+            <div id="flashcard-list"></div>
+            <div class="flashcard-actions">
+              <button id="saveFlashcardsButton">Save Flashcards</button>
+              <button id="exportAnkiButton">Export to Anki</button>
+            </div>
           </div>
         </div>
         <div id="sidebarResizer"></div>

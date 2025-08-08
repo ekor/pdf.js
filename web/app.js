@@ -73,6 +73,7 @@ import { AnnotationEditorParams } from "web-annotation_editor_params";
 import { CaretBrowsingMode } from "./caret_browsing.js";
 import { CommentManager } from "./comment_manager.js";
 import { DownloadManager } from "web-download_manager";
+import { FlashcardManager } from "./flashcard_manager.js";
 import { EditorUndoBar } from "./editor_undo_bar.js";
 import { OverlayManager } from "./overlay_manager.js";
 import { PasswordPrompt } from "./password_prompt.js";
@@ -494,6 +495,17 @@ const PDFViewerApplication = {
     const commentManager =
       AppOptions.get("enableComment") && appConfig.editCommentDialog
         ? new CommentManager(appConfig.editCommentDialog, overlayManager)
+        : null;
+
+    const flashcardManager =
+      appConfig.sidebar?.flashcardsView
+        ? new FlashcardManager({
+            flashcardsView: appConfig.sidebar.flashcardsView,
+            addFlashcardButton: document.getElementById("addFlashcardButton"),
+            saveFlashcardsButton: document.getElementById("saveFlashcardsButton"),
+            exportAnkiButton: document.getElementById("exportAnkiButton"),
+            downloadManager,
+          })
         : null;
 
     const enableHWA = AppOptions.get("enableHWA"),
